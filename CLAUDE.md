@@ -55,7 +55,7 @@ actionlint   # when a workflow changes
 
 ## Limits
 
-- **CI runs only on GitHub-hosted runners.** The repo is public: no self-hosted runner, no `pull_request_target`, no secrets in CI, minimal `permissions` and actions pinned by SHA.
+- **CI runs only on GitHub-hosted runners.** The repo is public: no self-hosted runner, no `pull_request_target`, no secrets in CI, minimal `permissions` and actions pinned by SHA. The one exception is the prumo gate, `.github/workflows/portao.yml` (prumo S2b): it runs on `pull_request_target` with the CI app key from the `prumo-ci` environment, which only `main` can use, and it runs the `main` version of the workflow without checking out or running the PR's code.
 - **Secrets never enter the repository or the chat,** nor the agent's context. A machine-generated one goes through a pipeline (`openssl rand -base64 32 | wrangler secret put NAME`); a third-party one through `prumo-secrets`.
 - **Tests use only synthetic values.** The leak tests look for a synthetic value raw, in base64, URL-encoded and JSON-escaped.
 - **No value or token in a log, an audit event, an error or an output,** in code or in tests.
