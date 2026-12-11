@@ -30,7 +30,7 @@ This is a library with no staging (#1, "Done in this repository"):
 
 - A story is Done when its PR is merged with CI green on `main`.
 - A release ships only when Diogo asks for one, from a `vX.Y.Z` tag, built and attested by CI (Story 1.5).
-- A release that carries a `critico` story waits for the mentor's «**Aceite**».
+- A `critico` story asks for the mentor's «**Aceite**», which is optional: neither Done nor the release waits for it (prumo D56).
 
 ## Gates
 
